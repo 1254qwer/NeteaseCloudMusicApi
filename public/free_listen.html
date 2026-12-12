@@ -223,7 +223,7 @@
       setNum('s1num', false)
       try {
         const res = await fetch(
-          nocache(base + '/register/checktoken/android?refresh=1'),
+          nocache(base + '/register/checktoken/android?refresh=true'),
         )
         const data = await res.json()
         $('s1pre').textContent = JSON.stringify(data, null, 2)

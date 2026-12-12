@@ -6,7 +6,7 @@ const { web } = require('../util/anticheat')
 
 module.exports = async (query) => {
   try {
-    const force = query.refresh === true || query.refresh === 'true'
+    const force = ['true', '1'].includes(String(query.refresh))
     const d = await web.getWebD({ force })
     return {
       status: 200,

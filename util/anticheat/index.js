@@ -4,6 +4,7 @@
 // callers may override it with ?anticheat=... . `none` injects nothing at all,
 // `fixed` requires ?checkToken=<token>.
 const crypto = require('crypto')
+const logger = require('../logger')
 const web = require('./web')
 const android = require('./android')
 
@@ -60,16 +61,21 @@ async function getToken(mode, checkToken) {
       try {
         return web.buildWebToken(await web.getWebD())
       } catch (error) {
-        throw httpError(502, `anticheat web token: ${error.message || error}`)
+        logger.warn(
+          '[anticheat] web token unavailable:',
+          error.message || error,
+        )
+        return ''
       }
     case MODES.ANDROID:
       try {
         return android.buildAndroidToken(await android.getAndroidDt())
       } catch (error) {
-        throw httpError(
-          502,
-          `anticheat android token: ${error.message || error}`,
+        logger.warn(
+          '[anticheat] android token unavailable:',
+          error.message || error,
         )
+        return ''
       }
     default:
       throw httpError(400, `unknown anticheat mode: ${mode}`)

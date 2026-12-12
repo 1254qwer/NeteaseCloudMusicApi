@@ -21,7 +21,7 @@ const {
 const { URLSearchParams, URL } = require('url')
 const { APP_CONF } = require('./config.json')
 const { loadNeapiKey } = require('./neapiKey')
-const { getToken, httpError } = require('./anticheat')
+const { getToken } = require('./anticheat')
 const registerNeapikey = require('../module/register_neapikey')
 
 // 预先读取匿名token并缓存
@@ -261,13 +261,6 @@ const createRequest = async (uri, data, options) => {
       Object.keys(headers).forEach((name) => {
         if (name.toLowerCase() === 'x-anticheattoken') delete headers[name]
       })
-    }
-
-    if (mode === 'web' && (crypto === 'xeapi' || crypto === 'neapi')) {
-      throw httpError(
-        400,
-        'anticheat=web is not supported for xeapi/neapi; use android',
-      )
     }
 
     let cookie = hasCookie(options.cookie)

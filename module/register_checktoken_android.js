@@ -6,7 +6,7 @@ const { android } = require('../util/anticheat')
 
 module.exports = async (query) => {
   try {
-    const force = query.refresh === true || query.refresh === 'true'
+    const force = ['true', '1'].includes(String(query.refresh))
     const dt = await android.getAndroidDt({ force })
     return {
       status: 200,

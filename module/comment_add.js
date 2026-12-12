@@ -13,6 +13,6 @@ module.exports = (query, request) => {
   return request(
     `/api/resource/comments/add`,
     data,
-    createOption(query, 'xeapi'),
+    createOption(query, 'xeapi', 'android'),
   )
 }

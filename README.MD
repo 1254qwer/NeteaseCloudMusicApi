@@ -71,6 +71,7 @@ set PORT=4000 && node app.js  # Windows
 - [接口文档](https://docs-neteasecloudmusicapi.focalors.ltd/#/)
 - [当前仓库 Releases](https://github.com/MFC-Creations/NeteaseCloudMusicApi/releases)
 - [NPMJS 页面](https://www.npmjs.com/package/@mf-creations/neteasecloudmusicapi)
+- [DockerHub 页面](https://hub.docker.com/r/moefurina/neteasecloudmusicapi)
 
 ## 常见部署方式
 

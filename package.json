@@ -1,6 +1,6 @@
 {
-  "name": "@neteasecloudmusicapienhanced/api",
-  "version": "4.42.0",
+  "name": "@mf-creations/neteasecloudmusicapi",
+  "version": "4.42.1",
   "description": "全网最全的网易云音乐API接口 || A revival project for NeteaseCloudMusicApi Node.js Services (Half Refactor & Enhanced)",
   "scripts": {
     "dev": "nodemon app.js",
@@ -45,12 +45,12 @@
   "types": "./interface.d.ts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NeteaseCloudMusicApiEnhanced/api-enhanced.git"
+    "url": "git+https://github.com/MFC-Creations/NeteaseCloudMusicApi.git"
   },
   "bugs": {
-    "url": "https://github.com/NeteaseCloudMusicApiEnhanced/api-enhanced/issues"
+    "url": "https://github.com/MFC-Creations/NeteaseCloudMusicApi/issues"
   },
-  "homepage": "https://neteasecloudmusicapienhanced.js.org/",
+  "homepage": "https://github.com/MFC-Creations/NeteaseCloudMusicApi#readme",
   "engines": {
     "node": ">=22"
   },
@@ -60,7 +60,10 @@
       "git add"
     ]
   },
-  "author": "MoeFurina",
+  "author": "MFC-Creations",
+  "contributors": [
+    "MoeFurina"
+  ],
   "license": "MIT",
   "files": [
     "module",
@@ -91,7 +94,7 @@
     "safe-decode-uri-component": "^1.2.1",
     "tunnel": "^0.0.6",
     "xml2js": "^0.6.2",
-    "yargs": "^18.2.0"
+    "yargs": "^18.2.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
@@ -100,10 +103,11 @@
     "@types/express-fileupload": "^1.5.1",
     "@types/mocha": "^10.0.10",
     "@types/node": "25.9.2",
-    "@typescript-eslint/eslint-plugin": "^8.74.0",
-    "@typescript-eslint/parser": "^8.74.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "@yao-pkg/pkg": "^6.26.3",
     "eslint": "^9.39.5",
-    "eslint-config-prettier": "^10.1.9",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-html": "^8.2.1",
     "eslint-plugin-prettier": "^5.5.7",
     "globals": "^17.15.0",
@@ -112,7 +116,6 @@
     "lint-staged": "^16.4.0",
     "mocha": "^11.8.0",
     "nodemon": "^3.1.14",
-    "@yao-pkg/pkg": "^6.23.0",
     "power-assert": "^1.6.1",
     "prettier": "^3.10.2",
     "typescript": "^5.9.3"

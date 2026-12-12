@@ -22,9 +22,9 @@ jobs:
             如果您在一周左右的时间里没有收到我们的回复，请在下方留言，以便我们注意到。我们的大部分审核都是志愿者，有时难免会有疏漏。
 
             你可能会想要尝试以下方法来获得更快的帮助：
-            - 📖 查看[项目文档](https://neteasecloudmusicapienhanced.js.org)
             - 💬 加入[QQ交流群](https://qm.qq.com/q/TpeP9Uv2yk) 
-            - 🔍 搜索[现有issues](https://github.com/neteasecloudmusicapienhanced/api-enhanced/issues) 看是否有类似问题
+            - 📖 查看[项目文档](https://github.com/${{ github.repository }}/blob/main/public/docs/home.md)
+            - 🔍 搜索[现有issues](https://github.com/${{ github.repository }}/issues) 看是否有类似问题
 
   stale-issues:
     if: github.event.action == 'opened'

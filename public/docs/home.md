@@ -1,6 +1,6 @@
-# NeteaseCloudMusicApiEnhanced
+# NeteaseCloudMusicApi
 
-网易云音乐 NodeJS API Enhanced
+由 [MFC-Creations](https://github.com/MFC-Creations/NeteaseCloudMusicApi) 维护的网易云音乐 Node.js API，默认分支为 `main`。
 
 ## 灵感来自
 
@@ -19,8 +19,8 @@
 ## 安装
 
 ```shell
-$ git clone https://github.com/neteasecloudmusicapienhanced/api-enhanced.git
-$ cd api
+$ git clone https://github.com/MFC-Creations/NeteaseCloudMusicApi.git
+$ cd NeteaseCloudMusicApi
 $ pnpm i
 ```
 
@@ -56,7 +56,7 @@ $ set HOST=127.0.0.1 && node app.js
 
 ### npx 方式运行
 
-支持 npx 方式运行,会自动安装依赖和运行
+以下命令运行上游已发布的兼容 npm 包，会自动安装依赖和运行。使用当前仓库代码请按上面的源码安装方式操作；仓库迁移不会转移 npm 包的发布权限。
 
 ```
 npx @neteasecloudmusicapienhanced/api@版本号
@@ -81,7 +81,7 @@ v4.29.9 加入了生成随机中国 IP 功能, 在请求时加上 `randomCNIP=tr
 
 ### 操作方法
 
-1. [fork](https://github.com/neteasecloudmusicapienhanced/api-enhanced/fork) 此项目
+1. [fork](https://github.com/MFC-Creations/NeteaseCloudMusicApi/fork) 此项目
 2. 在 Vercel 官网点击 `New Project`
 3. 点击 `Import Git Repository` 并选择你 fork 的此项目并点击`import`
 4. 点击 `PERSONAL ACCOUNT` 的 `select`
@@ -109,6 +109,8 @@ v3.3.0 后支持使用 PAC 代理,如 `?proxy=http://192.168.0.1/proxy.pac`
 ## 可以在 Node.js 调用
 
 v3.31.0 后支持 Node.js 调用,导入的方法为`module`内的文件名,返回内容包含`status`和`body`,`status`为状态码,`body`为请求返回内容,参考`module_example` 文件夹下的 `test.js`
+
+以下示例使用上游兼容 npm 包；使用克隆的当前仓库时，可通过 `require('./main')` 引入。
 
 ```js
 const {
@@ -145,44 +147,16 @@ banner({ type: 0 }).then((res) => {
 
 ## Docker 容器运行
 
-> 注意: 在 docker 中运行的时候, 由于使用了 request 来发请求, 所以会检查几个 proxy 相关的环境变量(如下所列), 这些环境变量 会影响到 request 的代理, 详情请参考[request 的文档](https://github.com/request/request#proxies), 如果这些环境变量 指向的代理不可用, 那么就会造成错误, 所以在使用 docker 的时候一定要注意这些环境变量. 不过, 要是你在 query 中加上了 proxy 参数, 那么环境变量会被覆盖, 就会用你通过 proxy 参数提供的代理了.
-
-request 相关的环境变量
-
-1. http_proxy
-2. https_proxy
-3. HTTP_PROXY
-4. HTTPS_PROXY
-5. no_proxy
-6. NO_PROXY
-
+从当前仓库源码构建并运行镜像：
 
 ```shell
-docker pull moefurina/ncm-api
-
-docker run -d -p 3000:3000 --name ncm-api-enhanced moefurina/ncm-api
-
-
-// 或者
-docker run -d -p 3000:3000 moefurina/ncm-api
-
-// 去掉或者设置相关的环境变量
-
-docker run -d -p 3000:3000 --name ncm-api-enhanced -e http_proxy= -e https_proxy= -e no_proxy= -e HTTP_PROXY= -e HTTPS_PROXY= -e NO_PROXY= moefurina/ncm-api
-
-// 或者
-docker run -d -p 3000:3000 -e http_proxy= -e https_proxy= -e no_proxy= -e HTTP_PROXY= -e HTTPS_PROXY= -e NO_PROXY= moefurina/ncm-api
+git clone https://github.com/MFC-Creations/NeteaseCloudMusicApi.git
+cd NeteaseCloudMusicApi
+docker build . -t netease-cloud-music-api
+docker run -d -p 3000:3000 --name ncm-api netease-cloud-music-api
 ```
 
-### 自行构建 docker 镜像 (推荐)
-
-```
-$ git clone https://github.com/neteasecloudmusicapienhanced/api-enhanced.git && cd api
-
-$ sudo docker build . -t netease-music-api
-
-$ sudo docker run -d -p 3000:3000 netease-music-api
-```
+本仓库发布镜像后可使用 `ghcr.io/mfc-creations/neteasecloudmusicapi:latest`，发布前请使用源码构建。接口请求的代理通过 `proxy` 参数指定。
 
 ## 调试工具
 
@@ -575,7 +549,7 @@ signature：用户签名
 
 ### 更新头像
 
-说明 : 登录后调用此接口,使用`'Content-Type': 'multipart/form-data'`上传图片 formData(name 为'imgFile'),可更新头像(参考: https://github.com/neteasecloudmusicapienhanced/api-enhanced/blob/main/public/avatar_update.html ),支持命令行调用,参考 module_example 目录下`avatar_upload.js`
+说明 : 登录后调用此接口,使用`'Content-Type': 'multipart/form-data'`上传图片 formData(name 为'imgFile'),可更新头像(参考: https://github.com/MFC-Creations/NeteaseCloudMusicApi/blob/main/public/avatar_update.html ),支持命令行调用,参考 module_example 目录下`avatar_upload.js`
 
 **可选参数 :**
 
@@ -691,7 +665,7 @@ tags: 歌单标签
 
 ### 歌单封面上传
 
-说明 : 登录后调用此接口,使用`'Content-Type': 'multipart/form-data'`上传图片 formData(name 为'imgFile'),可更新歌单封面(参考:https://github.com/neteasecloudmusicapienhanced/api-enhanced/blob/main/public/playlist_cover_update.html)
+说明 : 登录后调用此接口,使用`'Content-Type': 'multipart/form-data'`上传图片 formData(name 为'imgFile'),可更新歌单封面(参考:https://github.com/MFC-Creations/NeteaseCloudMusicApi/blob/main/public/playlist_cover_update.html)
 
 **必选参数 :**
 `id`: 歌单 id 3143833470
@@ -2918,7 +2892,7 @@ type : 地区
 
 说明 : 登录后调用此接口,使用`'Content-Type': 'multipart/form-data'`上传 mp3 formData(name 为'songFile'),可上传歌曲到云盘
 
-参考: https://github.com/neteasecloudmusicapienhanced/api-enhanced/blob/main/public/cloud.html
+参考: https://github.com/MFC-Creations/NeteaseCloudMusicApi/blob/main/public/cloud.html
 
 访问地址: http://localhost:3000/cloud.html
 
@@ -3736,7 +3710,7 @@ type='1009' 获取其 id, 如`/search?keywords= 代码时间 &type=1009`
 
 主机模式:
 
-代码可参考: https://github.com/neteasecloudmusicapienhanced/api-enhanced/blob/main/public/listen_together_host.html
+代码可参考: https://github.com/MFC-Creations/NeteaseCloudMusicApi/blob/main/public/listen_together_host.html
 
 访问地址: http://localhost:3000/listen_together_host.html
 

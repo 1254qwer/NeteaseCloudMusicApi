@@ -24,11 +24,6 @@ const { loadNeapiKey } = require('./neapiKey')
 const { getToken } = require('./anticheat')
 const registerNeapikey = require('../module/register_neapikey')
 
-// 预先读取匿名token并缓存
-const anonymous_token = fs.readFileSync(
-  path.resolve(tmpPath, './anonymous_token'),
-  'utf-8',
-)
 const xeapiPublicKeyPath = path.resolve(tmpPath, './xeapi_public_key')
 let xeapi_public_key = null
 const loadXeapiPublicKey = () => {
@@ -201,10 +196,6 @@ const processCookieObject = (cookie, crypto, anticheat) => {
   } else if (NMTID_RETRIES_LEFT <= 0 || crypto !== 'eapi') {
     processedCookie['NMTID'] =
       '00O' + CryptoJS.lib.WordArray.random(19).toString()
-  }
-
-  if (!processedCookie.MUSIC_U) {
-    processedCookie.MUSIC_A = processedCookie.MUSIC_A || anonymous_token
   }
 
   return processedCookie

@@ -4,6 +4,8 @@ export interface RequestBaseConfig {
   realIP?: string // IPv4/IPv6 filled in X-Real-IP
   proxy?: string // HTTP proxy
   randomCNIP?: boolean // Whether to use a random Chinese IP address filled in X-Real-IP
+  anticheat?: 'none' | 'web' | 'android' | 'random' | 'fixed' // Override the endpoint's check-token source
+  checkToken?: string // Fixed token; required when anticheat is 'fixed'
 }
 
 export interface MultiPageConfig {
@@ -1080,11 +1082,11 @@ export function register_cellphone(
   } & RequestBaseConfig,
 ): Promise<Response>
 
-export function register_checktoken_v2(
+export function register_checktoken_android(
   params: { refresh?: boolean | string } & RequestBaseConfig,
 ): Promise<Response>
 
-export function register_checktoken_v3(
+export function register_checktoken_web(
   params: { refresh?: boolean | string } & RequestBaseConfig,
 ): Promise<Response>
 

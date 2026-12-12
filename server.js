@@ -263,7 +263,14 @@ async function constructServer(moduleDefs) {
   /**
    * Cache
    */
-  app.use(cache('2 minutes', (_, res) => res.statusCode === 200))
+  app.use(
+    cache(
+      '2 minutes',
+      // checkToken 是一次性的，token 生成端点不能被响应缓存复用。
+      (req, res) =>
+        res.statusCode === 200 && !req.path.startsWith('/register/checktoken/'),
+    ),
+  )
 
   /**
    * Special Routers

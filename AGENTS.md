@@ -37,6 +37,13 @@
 - 照抄同目录模块的写法（选对 `crypto`），用 `createOption(query)` 生成请求选项。
 - 改文件名/路由会破坏已有客户端，尽量保持旧路径兼容。
 
+## 易盾 anticheat
+- 需要 checkToken 的接口用 `createOption(query, crypto, anticheat)` 的第三个参数声明默认来源；调用方可用 `?anticheat=none|web|android|random|fixed` 覆盖。
+- `fixed` 必须同时传 `?checkToken=<token>`；`none` 时 header 和 body 都不出现 checkToken。
+- token 在 `util/anticheat` 本地生成：`web` 是 r=1（`d` 由 `/v3/d` 注册），`android` 是 r=5（`dt` 由 `/v2/m/d` 注册），`d`/`dt` 进程内缓存 20 小时。
+- `anticheat=web` 会自动剥离 App 设备 cookie；`xeapi`/`neapi` 不支持 web token，会返回 400。
+- 生成端点：`/register/checktoken/web`、`/register/checktoken/android`。旧的 `register/checktoken/v2|v3` 和 `APP_CONF.checkToken` 已移除。
+
 ## 测试
 - `pnpm test` 跑 `server.test.js` + `main.test.js`。`server.test.js` 在 `before()` 里启动真实服务器，`test/*.test.js` 全部请求**真实网易云 API**——必须联网，且可能因上游风控/限流偶发失败。`main.test.js` 是纯单测，不需要网络。
 - **CI 门禁只看稳定项**：`ci-check.yml` 在 Node 22/24 上跑 `pnpm lint` + `main.test.js` + `pnpm docs:check`；完整集成测试（`server.test.js`）是 `continue-on-error`，不阻塞合并。本地跑全量测试失败先怀疑上游风控。

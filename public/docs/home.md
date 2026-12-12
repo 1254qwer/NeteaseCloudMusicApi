@@ -59,13 +59,13 @@ $ set HOST=127.0.0.1 && node app.js
 以下命令运行上游已发布的兼容 npm 包，会自动安装依赖和运行。使用当前仓库代码请按上面的源码安装方式操作；仓库迁移不会转移 npm 包的发布权限。
 
 ```
-npx @neteasecloudmusicapienhanced/api@版本号
+npx @mf-creations/neteasecloudmusicapi@版本号
 ```
 
 或者运行
 
 ```
-npx @neteasecloudmusicapienhanced/api@latest
+npx @mf-creations/neteasecloudmusicapi@latest
 
 ```
 
@@ -87,7 +87,6 @@ v4.29.9 加入了生成随机中国 IP 功能, 在请求时加上 `randomCNIP=tr
 4. 点击 `PERSONAL ACCOUNT` 的 `select`
 5. 直接点`Continue`
 6. `PROJECT NAME`自己填,`FRAMEWORK PRESET` 选 `Other` 然后直接点 `Deploy` 接着等部署完成即可
-
 
 ## 可以使用代理
 
@@ -116,7 +115,7 @@ v3.31.0 后支持 Node.js 调用,导入的方法为`module`内的文件名,返�
 const {
   login_cellphone,
   user_cloud,
-} = require('@neteasecloudmusicapienhanced/api')
+} = require('@mf-creations/neteasecloudmusicapi')
 async function main() {
   try {
     const result = await login_cellphone({
@@ -139,7 +138,7 @@ main()
 
 ```ts
 // test.ts
-import { banner } from '@neteasecloudmusicapienhanced/api'
+import { banner } from '@mf-creations/neteasecloudmusicapi'
 banner({ type: 0 }).then((res) => {
   console.log(res)
 })
@@ -164,7 +163,6 @@ docker run -d -p 3000:3000 --name ncm-api netease-cloud-music-api
 - 请求参数模式下, 解密结果可直接带到 `/api.html` 继续调试
 - 需要返回值加密时, 可传 `e_r=1`, `weapi` 和 `eapi` 都支持
 - 目前支持算法 有 `weapi`, `eapi`, `linuxapi`, `xeapi` 和 `neapi` (xeapi 是一种不加密的特殊算法, 主要用于调试加密前的原始请求参数; neapi 走独立的压缩加密通道, 配置由 `/register/neapikey` 自动获取与刷新)
-
 
 ## 接口文档
 
@@ -1497,7 +1495,6 @@ tags: 歌单标签
 
 - （可能存在）JSON 歌曲元数据
 
-
 ```
 {"t":0,"c":[{"tx":"作曲: "},{"tx":"柳重言","li":"http://p1.music.126.net/Icj0IcaOjH2ZZpyAM-QGoQ==/6665239487822533.jpg","or":"orpheus://nm/artist/home?id=228547&type=artist"}]}
 {"t":5403,"c":[{"tx":"编曲: "},{"tx":"Alex San","li":"http://p1.music.126.net/pSbvYkrzZ1RFKqoh-fA9AQ==/109951166352922615.jpg","or":"orpheus://nm/artist/home?id=28984845&type=artist"}]}
@@ -1513,7 +1510,6 @@ tags: 歌单标签
 - `or`：云音乐 app 内路径；例中作用即打开艺术家主页
 
 * 逐字歌词
-
 
 ```
 [16210,3460](16210,670,0)还(16880,410,0)没...
@@ -2921,7 +2917,6 @@ type : 地区
 - 适合 Vercel、Netlify 等有请求体限制的平台
 - 需要前端配合实现
 
-
 #### 客户端直传相关接口
 
 **获取上传凭证**
@@ -2968,14 +2963,12 @@ type : 地区
 - `artist`: 艺术家
 - `album`: 专辑名
 
-
 #### 客户端直传流程
 
 1. 客户端计算文件 MD5
 2. 调用 `/cloud/upload/token` 获取上传凭证
 3. 如果 `needUpload` 为 true,直接 PUT 文件到 `uploadUrl`
 4. 调用 `/cloud/upload/complete` 完成导入
-
 
 ### 云盘歌曲信息匹配纠正
 
@@ -4344,7 +4337,6 @@ ONLINE 已发布
   - `voiceFeeType: -1`：返回所有类型的声音
   - `voiceFeeType: 0`：返回免费的声音
   - `voiceFeeType: 1`：返回收费的声音
-
 
 ### 播客声音详情
 

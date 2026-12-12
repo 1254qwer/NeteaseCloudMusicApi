@@ -132,7 +132,7 @@ docker run -d -p 3000:3000 --name ncm-api netease-cloud-music-api
 const {
   login_cellphone,
   user_cloud,
-} = require('@neteasecloudmusicapienhanced/api')
+} = require('@mf-creations/neteasecloudmusicapi')
 async function main() {
   const result = await login_cellphone({ phone: '手机号', password: '密码' })
   console.log(result)
@@ -145,7 +145,7 @@ main()
 ## TypeScript 支持
 
 ```ts
-import { banner } from '@neteasecloudmusicapienhanced/api'
+import { banner } from '@mf-creations/neteasecloudmusicapi'
 banner({ type: 0 }).then((res) => console.log(res))
 ```
 

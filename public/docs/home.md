@@ -2394,9 +2394,27 @@ privilege:权限相关信息
 
 说明 : 私人 FM( 需要登录 )
 
-**接口地址 :** `/personal_fm`
+**接口地址 :** `/radio/fm/personal`
 
-**调用例子 :** `/personal_fm`
+**调用例子 :** `/radio/fm/personal`
+
+### 私人 FM - 喜欢/不喜欢
+
+说明: 调用此接口, 对私人 FM 当前歌曲标记喜欢/不喜欢
+
+**必选参数 :** `id`: 歌曲 id
+
+**可选参数 :** `like`: 布尔值, 默认 true
+
+`source`: 来源, 默认 `userfm`
+
+`alg`: 算法, 默认 `itembased`
+
+`time`: 时长, 默认 `3`
+
+**接口地址 :** `/radio/like/v1`
+
+**调用例子 :** `/radio/like/v1?id=347230`
 
 ### 签到
 
@@ -2429,18 +2447,6 @@ privilege:权限相关信息
 
 喜欢成功则返回数据的 code 为 200, 其余为失败
 
-### 喜欢音乐 - 新版
-
-说明: 调用此接口 , 传入音乐 id, 可喜欢该音乐
-
-**必选参数 :** `id`: 歌曲 id
-
-**可选参数 :** `like`: 布尔值 , 默认为 true 即喜欢 , 若传 false, 则取消喜欢
-
-**接口地址 :** `/like/v1`
-
-**调用例子 :** `/like/v1?id=347230`
-
 ### 喜欢音乐列表
 
 说明 : 调用此接口 , 传入用户 id, 可获取已喜欢音乐 id 列表(id 数组)
@@ -2457,9 +2463,9 @@ privilege:权限相关信息
 
 **必选参数 :** `id`: 歌曲 id
 
-**接口地址 :** `/fm_trash`
+**接口地址 :** `/radio/fm/trash`
 
-**调用例子 :** `/fm_trash?id=347230`
+**调用例子 :** `/radio/fm/trash?id=347230`
 
 ### 新碟上架
 
@@ -4696,7 +4702,7 @@ qrCodeStatus:20,detailReason:0 验证成功 qrCodeStatus:21,detailReason:0 二�
 
 `submode`: 当 mode 为 SCENE_RCMD 时传入 ( `EXERCISE`: 运动, `FOCUS`: 专注, `NIGHT_EMO`: 伤感, `SLEEP_HELP`: 助眠, `RELAX`: 放松, `CHEERFUL`: 欢快, `LYRICAL`: 抒情, `CURE`: 治愈, `SWEET`: 情歌, `RHYTHM_BLUES`: R&B, `RAINY`: 雨天, `GAMES`: 游戏, `RAP`: 说唱, `K_POP`: K-Pop, `ORIGINAL_MUSICIAL`: 宝藏原创, `ELECTRONIC`: 电音, `COMMUTE`: 出行, `TAKE_SHOWER`: 洗澡, `COFFEE_SHOP`: 咖啡馆, `ROCK`: 摇滚, `INSPIRATIONAL`: 励志, `CHINESE`: 华语, `ENGLISH`: 欧美, `YUEYU`: 粤语, `MANYAO`: 慢摇DJ, `JINGDIAN`: 经典, `LIGHT`: 轻音乐, `GUOFENG`: 国风, `FOLK`: 民谣, `ACG`: 二次元, `GUDIAN`: 古典, `JAZZ`: 爵士, `JAPANESE`: 日语, `GLOBAL`: 全球, `FRANCH`: 法语, `BLUE`: 蓝调, `DANCE`: 舞蹈, `LATIN`: 拉丁, `PUNK`: 放克, `COUNTRY`: 乡村乐, `MUSICAL`: 音乐剧, `YINGSHI`: 影视)
 
-**接口地址:** `/personal/fm/mode`
+**接口地址:** `/radio/fm/personal/mode`
 
 ### 获取专辑歌曲的音质
 
@@ -5374,8 +5380,12 @@ let data = encodeURIComponent(
 **必选参数 :**
 
 `id`: 歌曲 id
-`uid`: 用户 id
-`like`: 喜欢状态, true 表示喜欢, false 表示取消喜欢
+
+**可选参数 :**
+
+`uid`: 用户 id, 不传时服务端从 cookie 推导
+
+`like`: 喜欢状态, true 表示喜欢, false 表示取消喜欢, 默认 true
 
 **接口地址 :** `/song/like`
 

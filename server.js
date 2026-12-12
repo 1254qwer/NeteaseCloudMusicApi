@@ -277,8 +277,6 @@ async function constructServer(moduleDefs) {
    */
   const special = {
     'daily_signin.js': '/daily_signin',
-    'fm_trash.js': '/fm_trash',
-    'personal_fm.js': '/personal_fm',
   }
 
   /**

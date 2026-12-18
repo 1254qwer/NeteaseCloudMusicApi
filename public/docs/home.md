@@ -6040,7 +6040,42 @@ let data = encodeURIComponent(
 
 **调用例子 :** `/recommend/category/config?tags=10004,10015&categoryId=1000`
 
-## 易盾反作弊（anticheat）
+### 热搜列表风格ID获取
+
+说明 : 调用此接口, 可获取热搜列表风格ID
+
+**接口地址 :** `/search/hot/ids`
+
+**调用例子 :** `/search/hot/ids`
+
+### 获取热搜列表风格ID对应的热搜内容
+
+说明 : 调用此接口, 可获取热搜列表风格ID对应的热搜内容
+
+**必选参数 :** `id`: 热搜列表风格ID, 可通过 `/search/hot/ids` 获取
+
+```
+已知ID列表:
+
+默认: 不填
+
+ACG榜: HOT_SEARCH_STYLE_ACG#@#
+
+古风榜: HOT_SEARCH_STYLE_TRADITION#@#
+
+说唱榜: HOT_SEARCH_STYLE_RAP#@#
+
+民谣榜: HOT_SEARCH_STYLE_FOLKSONG#@#
+
+摇滚榜: HOT_SEARCH_STYLE_ROCK#@#
+
+```
+
+**接口地址 :** `/search/hot/detail`
+
+**调用例子 :** `/search/hot/detail?id=HOT_SEARCH_STYLE_ACG#@#`
+
+### 易盾反作弊相关（anticheat）
 
 需要易盾 checkToken 的写接口会按 `anticheat` 参数选择 token 来源。非 `none` 时，服务会把 token 同时写入请求 body 的 `checkToken` 字段和请求头 `X-antiCheatToken`；`anticheat=none` 时两者都不出现。
 

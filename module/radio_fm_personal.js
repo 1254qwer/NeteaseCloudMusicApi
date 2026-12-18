@@ -1,4 +1,4 @@
-// 私人FM
+// 私人 FM（POST /api/v1/radio/get）
 
 const createOption = require('../util/option.js')
 module.exports = (query, request) => {
